@@ -115,7 +115,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <meta
           name="google-site-verification"
-          content="wRk08VaVSo0y6TvJe2wYRKKVICIgC9gVM6JlxpvLrAo"
+          content="mC8mWh0TBEtHH1XXNmkIjzpMKcPJI0ewZOv2NhxsEEk"
         />
         <script
           dangerouslySetInnerHTML={{

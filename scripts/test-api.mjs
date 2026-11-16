@@ -263,9 +263,11 @@ try {
   assert.equal(media.headers.get("content-type"), "image/png");
 
   const sitemap = await fetch(`${base}/sitemap.xml`).then((response) => response.text());
+  assert.ok(sitemap.includes("https://fusionteck-test.invalid/erp"));
   assert.ok(sitemap.includes("https://fusionteck-test.invalid/projects/integration-test-project"));
   const robots = await fetch(`${base}/robots.txt`).then((response) => response.text());
   assert.ok(robots.includes("Disallow: /admin"));
+  assert.ok(robots.includes("Sitemap: https://fusionteck-test.invalid/sitemap.xml"));
 
   const legacyConfig = structuredClone(persistedConfig);
   legacyConfig.portfolio = [];

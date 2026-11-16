@@ -15,62 +15,79 @@ import type { Language, SectionId } from "@/components/showcase/types";
 import { useCMS } from "@/lib/cms";
 import { absoluteSiteAsset, canonicalUrl } from "@/lib/seo";
 import { loadSiteConfig } from "@/lib/cms-loader";
-
-const HOME_PAGE_TITLE = "Fusion X.tech";
+import { getWhatsAppHref } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/")({
   component: Index,
   loader: async () => ({ siteConfig: await loadSiteConfig() }),
-  head: ({ loaderData }) => ({
-    links: [{ rel: "canonical", href: canonicalUrl("/") }],
-    meta: [
-      { title: HOME_PAGE_TITLE },
-      {
-        name: "description",
-        content: loaderData?.siteConfig.content.pages.home.seoDescription.en,
-      },
-      { property: "og:title", content: HOME_PAGE_TITLE },
-      {
-        property: "og:description",
-        content: loaderData?.siteConfig.content.pages.home.seoDescription.en,
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/") },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: HOME_PAGE_TITLE },
-      {
-        name: "twitter:description",
-        content: loaderData?.siteConfig.content.pages.home.seoDescription.en,
-      },
-      {
-        name: "twitter:image",
-        content: absoluteSiteAsset(loaderData?.siteConfig.brand.logo ?? ""),
-      },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: HOME_PAGE_TITLE,
-          url: canonicalUrl("/"),
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: HOME_PAGE_TITLE,
-          url: canonicalUrl("/"),
-          email: loaderData?.siteConfig.contact.email,
-          logo: loaderData?.siteConfig.brand.logo,
-          description: loaderData?.siteConfig.content.pages.home.seoDescription.en,
-        }),
-      },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const title = "Fusion X.tech | Websites, Apps & ERP Software in Egypt";
+    const description =
+      "Fusion X.tech builds fast websites, web apps, custom software and ERP systems for growing businesses in Egypt and the Gulf. Contact us to discuss your project.";
+    const logo = absoluteSiteAsset(loaderData?.siteConfig.brand.logo ?? "");
+    const phone = loaderData?.siteConfig.contact.phone;
+    const whatsapp = loaderData?.siteConfig.contact.whatsapp;
+    const whatsappUrl = whatsapp ? getWhatsAppHref(whatsapp) : null;
+
+    return {
+      links: [{ rel: "canonical", href: canonicalUrl("/") }],
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/") },
+        { property: "og:locale", content: "en_EG" },
+        { property: "og:image", content: logo },
+        { property: "og:image:alt", content: "Fusion X.tech logo" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: logo },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Fusion X.tech",
+            url: canonicalUrl("/"),
+            inLanguage: ["ar", "en"],
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Fusion X.tech",
+            url: canonicalUrl("/"),
+            email: loaderData?.siteConfig.contact.email || undefined,
+            logo,
+            description,
+            telephone: phone || undefined,
+            contactPoint: phone || whatsappUrl
+              ? {
+                  "@type": "ContactPoint",
+                  telephone: phone || undefined,
+                  url: whatsappUrl || undefined,
+                  contactType: "sales",
+                  availableLanguage: ["Arabic", "English"],
+                }
+              : undefined,
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Cairo",
+              addressCountry: "EG",
+            },
+            areaServed: { "@type": "Country", name: "Egypt" },
+          }),
+        },
+      ],
+    };
+  },
 });
 
 function Index() {

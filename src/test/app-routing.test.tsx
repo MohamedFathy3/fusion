@@ -43,9 +43,14 @@ describe("App routing", () => {
     const config = mergeSiteConfig(initialConfig);
 
     expect(config.content.pages.home.seoTitle).toEqual({
-      en: "Fusion X.tech",
-      ar: "Fusion X.tech",
+      en: "Fusion X.tech | Websites, Apps & ERP Software in Egypt",
+      ar: "شركة برمجة في مصر وحلول ERP | Fusion X.tech",
     });
+    expect(config.content.pages.home.seoDescription.ar).toContain("شركة برمجة في مصر");
+    expect(config.content.pages.home.seoDescription.ar).toContain("نظام ERP");
+    expect(config.hero.title.en).toContain("ERP");
+    expect(config.hero.title.ar).toContain("ERP");
+    expect(config.content.pages.home.servicesHeading.en).toContain("ERP");
     expect(config.contact.email).toBe("");
     expect(config.contact.phone).toBe("01064621943");
     expect(config.hero.video).toContain("Software_company_hero_video");

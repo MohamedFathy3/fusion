@@ -16,6 +16,11 @@ export function ShowcaseHero({ language }: { language: Language }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const videoSource = config.hero.video || defaultHeroVideo;
   const posterSource = config.hero.poster || defaultHeroPoster;
+  const heroTitle =
+    config.hero.title[language].trim() ||
+    (language === "ar"
+      ? "مواقع وتطبيقات وحلول ERP للشركات الطموحة"
+      : "Websites, Apps & ERP Solutions for Ambitious Businesses");
 
   const toggleVideo = async () => {
     const video = videoRef.current;
@@ -36,9 +41,6 @@ export function ShowcaseHero({ language }: { language: Language }) {
       className="video-section"
       aria-label={getPageCopy(config, "home", "heroLabel", language)}
     >
-      <h1 className="sr-only">
-        {config.brand.name} — {config.hero.title[language]}
-      </h1>
       {videoSource ? (
         <video
           ref={videoRef}
@@ -79,8 +81,8 @@ export function ShowcaseHero({ language }: { language: Language }) {
         />
       </svg>
       <div className="hero-copy-overlay">
-        <strong>{config.hero.title[language]}</strong>
-        <span>{config.hero.subtitle[language]}</span>
+        <h1 id="home-hero-title">{heroTitle}</h1>
+        <p>{config.hero.subtitle[language]}</p>
       </div>
       <img
         src={config.brand.whiteLogo || whiteLogo.url}

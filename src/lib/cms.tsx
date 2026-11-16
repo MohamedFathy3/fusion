@@ -393,10 +393,13 @@ const legacyConfig: SiteConfig = {
         serviceAll: { en: "View all services", ar: "شوف كل خدماتنا" },
         servicePrevious: { en: "Previous", ar: "السابق" },
         serviceNext: { en: "Next", ar: "التالي" },
-        serviceReadMore: { en: "Read More", ar: "اقرأ المزيد" },
+        serviceReadMore: { en: "Explore", ar: "اكتشف" },
         serviceSectionLabel: { en: "Services", ar: "الخدمات" },
         servicesEyebrow: { en: "WHAT WE DO", ar: "ماذا نقدم" },
-        servicesHeading: { en: "Our Services", ar: "خدماتنا" },
+        servicesHeading: {
+          en: "Software, Websites & ERP",
+          ar: "البرمجيات والمواقع ونظام ERP",
+        },
         portfolioEyebrow: { en: "SELECTED WORK", ar: "أعمال مختارة" },
         portfolioHeading: { en: "Projects", ar: "مشاريعنا" },
         portfolioAll: { en: "View all projects", ar: "عرض كل المشاريع" },
@@ -725,10 +728,13 @@ export const initialConfig: SiteConfig = {
     whiteLogo: fusionLogo,
   },
   hero: {
-    title: { en: "Software & Digital Solutions", ar: "البرمجيات والحلول الرقمية" },
+    title: {
+      en: "Websites, Apps & ERP Solutions for Ambitious Businesses",
+      ar: "مواقع وتطبيقات وحلول ERP للشركات الطموحة",
+    },
     subtitle: {
-      en: "We build practical technology for ambitious businesses.",
-      ar: "نبني حلولًا تقنية عملية للشركات الطموحة.",
+      en: "Build smarter. Move forward.",
+      ar: "ابنِ بذكاء. وانطلق للأمام.",
     },
     video: heroVideo,
     poster: heroPoster,
@@ -850,10 +856,13 @@ export const initialConfig: SiteConfig = {
         en: "Websites, applications, custom software and technology consulting.",
         ar: "مواقع وتطبيقات وبرمجيات مخصصة واستشارات تقنية.",
       },
-      homeTitle: { en: "Fusion X.tech", ar: "Fusion X.tech" },
+      homeTitle: {
+        en: "Fusion X.tech | Websites, Apps & ERP Software in Egypt",
+        ar: "شركة برمجة في مصر وحلول ERP | Fusion X.tech",
+      },
       homeDescription: {
-        en: "We build practical websites, applications and software solutions for ambitious businesses.",
-        ar: "نبني مواقع وتطبيقات وحلولًا برمجية عملية للشركات الطموحة.",
+        en: "Fusion X.tech builds fast websites, web apps, custom software and ERP systems for growing businesses in Egypt and the Gulf. Contact us to discuss your project.",
+        ar: "Fusion X.tech شركة برمجة في مصر تطور مواقع وتطبيقات وبرمجيات مخصصة، وتقدم نظام ERP لإدارة المبيعات والمخازن والمشتريات والمالية والفروع.",
       },
       servicesTitle: {
         en: "Technology Services | Fusion X.tech",
@@ -889,10 +898,13 @@ export const initialConfig: SiteConfig = {
       },
       home: {
         ...legacyConfig.content.pages.home,
-        seoTitle: { en: "Fusion X.tech", ar: "Fusion X.tech" },
+        seoTitle: {
+          en: "Fusion X.tech | Websites, Apps & ERP Software in Egypt",
+          ar: "شركة برمجة في مصر وحلول ERP | Fusion X.tech",
+        },
         seoDescription: {
-          en: "We build practical websites, applications and software solutions for ambitious businesses.",
-          ar: "نبني مواقع وتطبيقات وحلولًا برمجية عملية للشركات الطموحة.",
+          en: "Fusion X.tech builds fast websites, web apps, custom software and ERP systems for growing businesses in Egypt and the Gulf. Contact us to discuss your project.",
+          ar: "Fusion X.tech شركة برمجة في مصر تطور مواقع وتطبيقات وبرمجيات مخصصة، وتقدم نظام ERP لإدارة المبيعات والمخازن والمشتريات والمالية والفروع.",
         },
         heroLabel: { en: "Fusion X.tech software solutions", ar: "حلول Fusion X.tech التقنية" },
         processStep1Title: { en: "Discover", ar: "نكتشف" },

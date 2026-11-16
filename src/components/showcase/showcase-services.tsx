@@ -23,6 +23,12 @@ export function ShowcaseServices({ language }: { language: Language }) {
   const [isDragging, setIsDragging] = useState(false);
   const ar = language === "ar";
   const copy = (key: string) => getPageCopy(config, "home", key, language);
+  const configuredServicesHeading = copy("servicesHeading");
+  const servicesHeading = /ERP/i.test(configuredServicesHeading)
+    ? configuredServicesHeading
+    : ar
+      ? `${configuredServicesHeading} ونظام ERP`
+      : `${configuredServicesHeading} & ERP`;
 
   const getStep = (track: HTMLDivElement) => {
     const firstCard = track.children.item(0);
@@ -157,7 +163,7 @@ export function ShowcaseServices({ language }: { language: Language }) {
         <div className="section-heading">
           <div>
             <p className="section-eyebrow">{copy("servicesEyebrow")}</p>
-            <h2 id="services-title">{copy("servicesHeading")}</h2>
+            <h2 id="services-title">{servicesHeading}</h2>
             <Link className="services-full-page-link" to="/services">
               {copy("serviceAll")}
               {ar ? <ChevronLeft aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
@@ -207,27 +213,34 @@ export function ShowcaseServices({ language }: { language: Language }) {
           if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false);
         }}
       >
-        {services.map((service, index) => (
-          <article className="service-card" key={service.id}>
-            <img
-              className="service-image"
-              src={service.image}
-              alt={service.name[language]}
-              loading="lazy"
-            />
-            <div className="service-number">
-              {String(index + 1).padStart(2, "0")} / FUSION X.TECH
-            </div>
-            <h3>{service.name[language]}</h3>
-            <p>{service.description[language]}</p>
-            <Button variant="link" className="service-more" asChild>
-              <Link to="/services/$slug" params={{ slug: service.id }}>
-                {copy("serviceReadMore")}
-                <ArrowUpRight />
-              </Link>
-            </Button>
-          </article>
-        ))}
+        {services.map((service, index) => {
+          const serviceName = service.name[language].trim();
+          const description = service.description[language]
+            .replace(/^\s*English:\s*/i, "")
+            .trim();
+
+          return (
+            <article className="service-card" key={service.id}>
+              <img
+                className="service-image"
+                src={service.image}
+                alt={serviceName}
+                loading="lazy"
+              />
+              <div className="service-number">
+                {String(index + 1).padStart(2, "0")} / FUSION X.TECH
+              </div>
+              <h3>{serviceName}</h3>
+              <p>{description}</p>
+              <Button variant="link" className="service-more" asChild>
+                <Link to="/services/$slug" params={{ slug: service.id }}>
+                  {language === "ar" ? "اكتشف" : "Explore"} {serviceName}
+                  <ArrowUpRight />
+                </Link>
+              </Button>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

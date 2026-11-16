@@ -26,7 +26,7 @@ import { ShowcaseFooter, ShowcaseHeader } from "@/components/showcase";
 import type { Language, SectionId } from "@/components/showcase/types";
 import { useCMS } from "@/lib/cms";
 import { getWhatsAppHref } from "@/lib/whatsapp";
-import { canonicalUrl } from "@/lib/seo";
+import { absoluteSiteAsset, canonicalUrl } from "@/lib/seo";
 import { loadSiteConfig } from "@/lib/cms-loader";
 
 const trialUrl = "https://acsa.professionalacademyedu.com/signup";
@@ -252,26 +252,60 @@ function getSalesWhatsAppHref(number: string, language: Language, packageName?: 
 export const Route = createFileRoute("/erp")({
   component: ErpPage,
   loader: async () => ({ siteConfig: await loadSiteConfig() }),
-  head: () => ({
-    links: [{ rel: "canonical", href: canonicalUrl("/erp") }],
-    meta: [
-      { title: "Fusion X ERP | Business Operations Platform" },
-      {
-        name: "description",
-        content:
-          "Explore Fusion X ERP: point of sale, sales, inventory, purchasing, finance, reports, branches and specialized operations in one workspace.",
-      },
-      { property: "og:title", content: "Fusion X ERP | Business Operations Platform" },
-      {
-        property: "og:description",
-        content:
-          "A connected ERP for sales, inventory, finance, branches and everyday business operations.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/erp") },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const title = "Fusion X ERP | Business ERP for Sales & Inventory";
+    const description =
+      "Manage sales, inventory, purchasing, finance, customer follow-up and branches with Fusion X ERP, a business platform with dedicated workflows for factories and projects.";
+    const url = canonicalUrl("/erp");
+    const logo = absoluteSiteAsset(loaderData?.siteConfig.brand.logo ?? "");
+
+    return {
+      links: [{ rel: "canonical", href: url }],
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        { property: "og:locale", content: "en_EG" },
+        { property: "og:image", content: logo },
+        { property: "og:image:alt", content: "Fusion X ERP business software" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: logo },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "Fusion X ERP",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            url,
+            image: logo,
+            description,
+            inLanguage: ["ar", "en"],
+            publisher: {
+              "@type": "Organization",
+              name: "Fusion X.tech",
+              url: canonicalUrl("/"),
+            },
+            featureList: [
+              "إدارة المبيعات ونقاط البيع",
+              "إدارة المخازن والمشتريات",
+              "إدارة المالية والتقارير",
+              "إدارة الفروع والعملاء",
+              "أدوات تشغيل المصانع والمشروعات",
+            ],
+          }),
+        },
+      ],
+    };
+  },
 });
 
 function ErpPage() {

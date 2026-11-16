@@ -314,6 +314,7 @@ export async function handleApiRequest(request: Request): Promise<Response | nul
       "/",
       "/about",
       "/contact",
+      "/erp",
       "/services",
       "/projects",
       ...config.services.filter((item) => item.enabled).map((item) => `/services/${item.id}`),
