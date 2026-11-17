@@ -117,10 +117,14 @@ function RootShell({ children }: { children: ReactNode }) {
           name="google-site-verification"
           content="mC8mWh0TBEtHH1XXNmkIjzpMKcPJI0ewZOv2NhxsEEk"
         />
+        <meta
+          name="google-site-verification"
+          content="wRk08VaVSo0y6TvJe2wYRKKVICIgC9gVM6JlxpvLrAo"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try { document.documentElement.classList.toggle("dark", localStorage.getItem("fusionxtech-theme") !== "light"); } catch { document.documentElement.classList.add("dark"); }',
+              'try { const ar = location.pathname === "/ar" || location.pathname.startsWith("/ar/"); document.documentElement.lang = ar ? "ar" : "en"; document.documentElement.dir = ar ? "rtl" : "ltr"; document.documentElement.classList.toggle("dark", localStorage.getItem("fusionxtech-theme") !== "light"); } catch { document.documentElement.classList.add("dark"); }',
           }}
         />
         <HeadContent />

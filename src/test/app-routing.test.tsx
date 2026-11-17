@@ -13,7 +13,8 @@ import {
 import { getPageCopy, initialConfig, mergeSiteConfig, projectItemsFromConfig } from "@/lib/cms";
 import { canonicalUrl } from "@/lib/seo";
 import { resolveVideoEmbed } from "@/lib/video";
-import { getWhatsAppHref } from "@/lib/whatsapp";
+import { getInternationalPhoneNumber, getWhatsAppHref } from "@/lib/whatsapp";
+import { getHomeRouteHead } from "@/routes/index";
 
 const projectFixture = {
   id: "test-project",
@@ -52,7 +53,7 @@ describe("App routing", () => {
     expect(config.hero.title.ar).toContain("ERP");
     expect(config.content.pages.home.servicesHeading.en).toContain("ERP");
     expect(config.contact.email).toBe("");
-    expect(config.contact.phone).toBe("01064621943");
+    expect(config.contact.phone).toBe("+201064621943");
     expect(config.hero.video).toContain("Software_company_hero_video");
     expect(config.hero.poster).toContain("Websites");
     expect(getPageCopy(config, "about", "heroTitle", "en")).toBe("Technology that");
@@ -60,6 +61,81 @@ describe("App routing", () => {
     expect(getPageCopy(config, "services", "heroTitle", "en")).toBe("Technology for");
     expect(getPageCopy(config, "projects", "heroTitle", "ar")).toBe("منتجات رقمية");
     expect(getPageCopy(config, "contact", "heroTitle", "en")).toBe("Let's talk");
+  });
+
+  it("cleans legacy SEO, contact and service copy from saved CMS content", () => {
+    const savedConfig = structuredClone(initialConfig);
+    const staleProjectImages = [
+      {
+        id: "tlg-wsa-elite",
+        image:
+          "https://viralzoom.tech/media/portfolio/BBBHXXM6IcoIs21zOYRBwK7mfCYiiuPrlv1RLdi7.jpg",
+        localImage: "/media/portfolio/BBBHXXM6IcoIs21zOYRBwK7mfCYiiuPrlv1RLdi7.jpg",
+      },
+      {
+        id: "wsa-pay",
+        image:
+          "https://viralzoom.tech/media/portfolio/4V6DLpTberDCb4gFQuWtlK9XOfzAyHjc08BI9mFp.jpg",
+        localImage: "/media/portfolio/4V6DLpTberDCb4gFQuWtlK9XOfzAyHjc08BI9mFp.jpg",
+      },
+      {
+        id: "dr-ahmed-hussein",
+        image:
+          "https://viralzoom.tech/media/portfolio/Sbw2kZxwUxgxUV26JhbLOQZEU83MFPXM0q863OGA.png",
+        localImage: "/media/portfolio/Sbw2kZxwUxgxUV26JhbLOQZEU83MFPXM0q863OGA.png",
+      },
+    ];
+    for (const staleImage of staleProjectImages) {
+      const savedProject = savedConfig.portfolio.find((project) => project.id === staleImage.id);
+      if (!savedProject) throw new Error(`Expected project ${staleImage.id} to exist`);
+      savedProject.image = staleImage.image;
+    }
+    savedConfig.content.pages.home.seoTitle = {
+      en: "Fusion X.tech",
+      ar: "Fusion X.tech",
+    };
+    savedConfig.content.pages.home.seoDescription = {
+      en: "We build practical websites, applications and software solutions for ambitious businesses.",
+      ar: "نبني مواقع وتطبيقات وحلولًا برمجية عملية للشركات الطموحة.",
+    };
+    savedConfig.hero.title = {
+      en: "Fusion X.tech —",
+      ar: "Fusion X.tech —",
+    };
+    savedConfig.contact.phone = "01064621943";
+    savedConfig.services = [
+      {
+        id: "erp",
+        name: { en: " ERP Solutions ", ar: " ERP Solutions " },
+        description: { en: "English: ERP for growing teams", ar: "English: نظام ERP للشركات" },
+        image: "",
+        enabled: true,
+      },
+    ];
+    savedConfig.clients = [
+      {
+        id: "mahmoud-adel",
+        name: { en: "Arabista", ar: "???????" },
+        description: { en: "Website client", ar: "عميل موقع" },
+        image: "",
+        enabled: true,
+      },
+    ];
+
+    const config = mergeSiteConfig(savedConfig);
+
+    expect(config.content.pages.home.seoTitle.en).toContain("Websites, Apps & ERP");
+    expect(config.hero.title.en).toContain("Websites, Apps & ERP");
+    expect(config.contact.phone).toBe("+201064621943");
+    expect(config.services[0]?.name.en).toBe("ERP Solutions");
+    expect(config.services[0]?.description.en).toBe("ERP for growing teams");
+    expect(config.services[0]?.description.ar).toBe("نظام ERP للشركات");
+    expect(config.clients[0]?.name.ar).toBe("أرابيستا");
+    for (const staleImage of staleProjectImages) {
+      expect(config.portfolio.find((project) => project.id === staleImage.id)?.image).toBe(
+        staleImage.localImage,
+      );
+    }
   });
 
   it("publishes imported website and UI/UX projects with client logos by default", () => {
@@ -76,8 +152,41 @@ describe("App routing", () => {
     expect(initialConfig.clients.every((client) => client.image.startsWith("https://"))).toBe(true);
   });
 
+  it("provides crawlable English and Arabic home metadata", () => {
+    const arabicHead = getHomeRouteHead(initialConfig, "ar");
+
+    expect(arabicHead.links).toContainEqual({
+      rel: "canonical",
+      href: "https://fusionteck.online/ar",
+    });
+    expect(arabicHead.links).toContainEqual({
+      rel: "alternate",
+      hrefLang: "en",
+      href: "https://fusionteck.online/",
+    });
+    expect(arabicHead.links).toContainEqual({
+      rel: "alternate",
+      hrefLang: "ar",
+      href: "https://fusionteck.online/ar",
+    });
+    expect(arabicHead.meta).toContainEqual({
+      name: "description",
+      content:
+        "Fusion X.tech شركة برمجة في مصر تطور مواقع وتطبيقات وبرمجيات مخصصة، وتقدم نظام ERP لإدارة المبيعات والمخازن والمشتريات والمالية والفروع.",
+    });
+    expect(
+      arabicHead.meta.some(
+        (meta) =>
+          "property" in meta &&
+          meta.property === "og:image" &&
+          meta.content.includes("Websites"),
+      ),
+    ).toBe(true);
+  });
+
   it("builds WhatsApp links from international and Egyptian local numbers", () => {
     expect(getWhatsAppHref("01064621943")).toBe("https://wa.me/201064621943");
+    expect(getInternationalPhoneNumber("01064621943")).toBe("+201064621943");
     expect(getWhatsAppHref("+966 50 123 4567")).toBe("https://wa.me/966501234567");
     expect(getWhatsAppHref("https://wa.me/201064621943")).toBe("https://wa.me/201064621943");
     expect(getWhatsAppHref("")).toBeNull();
@@ -89,8 +198,10 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     const matches = router.matchRoutes("/");
+    const arabicMatches = router.matchRoutes("/ar");
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(arabicMatches.at(-1)?.routeId).toBe("/ar");
   });
 
   it("matches the administrator dashboard route", () => {

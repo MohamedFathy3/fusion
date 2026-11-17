@@ -4,12 +4,13 @@ import { useState } from "react";
 import worldMap from "@/assets/bg-2-e496b57f-842e-4cf1-8733-ba70e093aea4.png";
 import type { Language } from "./types";
 import { getPageCopy, useCMS } from "@/lib/cms";
-import { getWhatsAppHref } from "@/lib/whatsapp";
+import { getInternationalPhoneNumber, getWhatsAppHref } from "@/lib/whatsapp";
 
 export function ShowcaseContact({ language }: { language: Language }) {
   const { config } = useCMS();
   const [submission, setSubmission] = useState<"idle" | "sending" | "success" | "error">("idle");
   const contactPhone = config.contact.phone;
+  const contactTel = getInternationalPhoneNumber(contactPhone);
   const whatsappHref = getWhatsAppHref(config.contact.whatsapp);
   const copy = (key: string) => getPageCopy(config, "common", key, language);
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -51,8 +52,8 @@ export function ShowcaseContact({ language }: { language: Language }) {
           <div className="contact-phone-icon">
             <Phone aria-hidden="true" />
           </div>
-          {contactPhone && (
-            <a className="contact-phone" href={`tel:${contactPhone.replace(/[^\d+]/g, "")}`}>
+          {contactPhone && contactTel && (
+            <a className="contact-phone" href={`tel:${contactTel}`}>
               {contactPhone}
             </a>
           )}

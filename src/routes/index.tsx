@@ -12,105 +12,132 @@ import {
   ShowcaseServices,
 } from "@/components/showcase";
 import type { Language, SectionId } from "@/components/showcase/types";
-import { useCMS } from "@/lib/cms";
+import { useCMS, type SiteConfig } from "@/lib/cms";
 import { absoluteSiteAsset, canonicalUrl } from "@/lib/seo";
 import { loadSiteConfig } from "@/lib/cms-loader";
-import { getWhatsAppHref } from "@/lib/whatsapp";
+import { getInternationalPhoneNumber, getWhatsAppHref } from "@/lib/whatsapp";
+import homeLogo from "@/assets/logo.png";
+import homeSocialImage from "@/assets/Websites & Applications Tech Workspace.png";
+
+const HOME_SEO = {
+  en: {
+    title: "Fusion X.tech | Websites, Apps & ERP Software in Egypt",
+    description:
+      "Fusion X.tech builds fast websites, web apps, custom software and ERP systems for growing businesses in Egypt and the Gulf. Contact us to discuss your project.",
+  },
+  ar: {
+    title: "شركة برمجة في مصر وحلول ERP | Fusion X.tech",
+    description:
+      "Fusion X.tech شركة برمجة في مصر تطور مواقع وتطبيقات وبرمجيات مخصصة، وتقدم نظام ERP لإدارة المبيعات والمخازن والمشتريات والمالية والفروع.",
+  },
+} as const;
+
+export function getHomeRouteHead(siteConfig: SiteConfig | undefined, language: Language) {
+  const pageUrl = canonicalUrl(language === "ar" ? "/ar" : "/");
+  const title = HOME_SEO[language].title;
+  const description = HOME_SEO[language].description;
+  const logo = absoluteSiteAsset(homeLogo);
+  const socialImage = absoluteSiteAsset(homeSocialImage);
+  const phone = getInternationalPhoneNumber(siteConfig?.contact.phone ?? "");
+  const whatsappUrl = siteConfig?.contact.whatsapp
+    ? getWhatsAppHref(siteConfig.contact.whatsapp)
+    : null;
+
+  return {
+    links: [
+      { rel: "canonical", href: pageUrl },
+      { rel: "alternate", hrefLang: "en", href: canonicalUrl("/") },
+      { rel: "alternate", hrefLang: "ar", href: canonicalUrl("/ar") },
+      { rel: "alternate", hrefLang: "x-default", href: canonicalUrl("/") },
+    ],
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl },
+      { property: "og:locale", content: language === "ar" ? "ar_EG" : "en_EG" },
+      { property: "og:image", content: socialImage },
+      { property: "og:image:alt", content: "Fusion X.tech websites and applications" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: socialImage },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Fusion X.tech",
+          url: pageUrl,
+          inLanguage: language,
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Fusion X.tech",
+          url: canonicalUrl("/"),
+          email: siteConfig?.contact.email || undefined,
+          logo,
+          description,
+          telephone: phone || undefined,
+          contactPoint: phone || whatsappUrl
+            ? {
+                "@type": "ContactPoint",
+                telephone: phone || undefined,
+                url: whatsappUrl || undefined,
+                contactType: "sales",
+                availableLanguage: ["Arabic", "English"],
+              }
+            : undefined,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Cairo",
+            addressCountry: "EG",
+          },
+          areaServed: [
+            { "@type": "Country", name: "Egypt" },
+            { "@type": "Country", name: "Saudi Arabia" },
+            { "@type": "Country", name: "United Arab Emirates" },
+          ],
+        }),
+      },
+    ],
+  };
+}
 
 export const Route = createFileRoute("/")({
   component: Index,
   loader: async () => ({ siteConfig: await loadSiteConfig() }),
-  head: ({ loaderData }) => {
-    const title = "Fusion X.tech | Websites, Apps & ERP Software in Egypt";
-    const description =
-      "Fusion X.tech builds fast websites, web apps, custom software and ERP systems for growing businesses in Egypt and the Gulf. Contact us to discuss your project.";
-    const logo = absoluteSiteAsset(loaderData?.siteConfig.brand.logo ?? "");
-    const phone = loaderData?.siteConfig.contact.phone;
-    const whatsapp = loaderData?.siteConfig.contact.whatsapp;
-    const whatsappUrl = whatsapp ? getWhatsAppHref(whatsapp) : null;
-
-    return {
-      links: [{ rel: "canonical", href: canonicalUrl("/") }],
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: canonicalUrl("/") },
-        { property: "og:locale", content: "en_EG" },
-        { property: "og:image", content: logo },
-        { property: "og:image:alt", content: "Fusion X.tech logo" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: logo },
-      ],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "Fusion X.tech",
-            url: canonicalUrl("/"),
-            inLanguage: ["ar", "en"],
-          }),
-        },
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Fusion X.tech",
-            url: canonicalUrl("/"),
-            email: loaderData?.siteConfig.contact.email || undefined,
-            logo,
-            description,
-            telephone: phone || undefined,
-            contactPoint: phone || whatsappUrl
-              ? {
-                  "@type": "ContactPoint",
-                  telephone: phone || undefined,
-                  url: whatsappUrl || undefined,
-                  contactType: "sales",
-                  availableLanguage: ["Arabic", "English"],
-                }
-              : undefined,
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Cairo",
-              addressCountry: "EG",
-            },
-            areaServed: { "@type": "Country", name: "Egypt" },
-          }),
-        },
-      ],
-    };
-  },
+  head: ({ loaderData }) => getHomeRouteHead(loaderData?.siteConfig, "en"),
 });
 
 function Index() {
+  return <HomeShowcase initialLanguage="en" />;
+}
+
+export function HomeShowcase({ initialLanguage }: { initialLanguage: Language }) {
   const { config, ready } = useCMS();
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>(initialLanguage);
   const [darkMode, setDarkMode] = useState(true);
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const ar = language === "ar";
 
   useEffect(() => {
     let nextDarkMode = true;
-    let nextLanguage: Language = "en";
     try {
       nextDarkMode = localStorage.getItem("fusionxtech-theme") !== "light";
-      nextLanguage = localStorage.getItem("fusionxtech-language") === "ar" ? "ar" : "en";
     } catch {
-      // Continue with English and light mode if browser storage is unavailable.
+      // Continue with the default theme if browser storage is unavailable.
     }
     document.documentElement.classList.toggle("dark", nextDarkMode);
-    document.documentElement.lang = nextLanguage;
-    document.documentElement.dir = nextLanguage === "ar" ? "rtl" : "ltr";
     setDarkMode(nextDarkMode);
-    setLanguage(nextLanguage);
   }, []);
 
   useEffect(() => {
@@ -166,6 +193,7 @@ function Index() {
           } catch {
             // The switch still works without storage.
           }
+          window.location.assign(next === "ar" ? "/ar" : "/");
         }}
       />
       <main>

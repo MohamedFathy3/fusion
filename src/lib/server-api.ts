@@ -312,6 +312,7 @@ export async function handleApiRequest(request: Request): Promise<Response | nul
     const { config } = await ensureStore();
     const paths = [
       "/",
+      "/ar",
       "/about",
       "/contact",
       "/erp",

@@ -36,6 +36,7 @@ export function ShowcaseHeader({
   const { config } = useCMS();
   const [menuOpen, setMenuOpen] = useState(false);
   const ar = language === "ar";
+  const homePath = ar ? "/ar" : "/";
   const t = (english: string, arabic: string) => translate(language, english, arabic);
 
   const navigate = (id: SectionId) => {
@@ -46,18 +47,17 @@ export function ShowcaseHeader({
   return (
     <header className="site-header" id="home">
       <div className="header-inner">
-        <Button
-          variant="ghost"
-          className="h-auto justify-start p-0"
+        <a
+          href={`${homePath}#home`}
+          className="inline-flex h-auto justify-start p-0"
           aria-label={`${config.brand.name} home`}
-          onClick={() => navigate("home")}
         >
           <img
             className="brand-logo"
             src={darkMode ? config.brand.whiteLogo : config.brand.logo}
             alt={config.brand.name}
           />
-        </Button>
+        </a>
         <nav className="desktop-nav" aria-label={t("Main navigation", "القائمة الرئيسية")}>
           {navigation
             .filter((item) => {
@@ -66,7 +66,15 @@ export function ShowcaseHeader({
               return true;
             })
             .map((item) =>
-              item.id === "about" ||
+              item.id === "home" || item.id === "clients" ? (
+                <a
+                  href={`${homePath}#${item.id}`}
+                  key={item.id}
+                  className={`nav-item px-0 ${activeSection === item.id ? "active" : ""}`}
+                >
+                  {getPageCopy(config, "common", item.key, language)}
+                </a>
+              ) : item.id === "about" ||
               item.id === "erp" ||
               item.id === "contact" ||
               item.id === "services" ||
@@ -142,7 +150,16 @@ export function ShowcaseHeader({
       {menuOpen && (
         <nav className="mobile-nav">
           {navigation.map((item) =>
-            item.id === "about" ||
+            item.id === "home" || item.id === "clients" ? (
+              <a
+                href={`${homePath}#${item.id}`}
+                key={item.id}
+                className="mobile-nav-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                {getPageCopy(config, "common", item.key, language)}
+              </a>
+            ) : item.id === "about" ||
             item.id === "erp" ||
             item.id === "contact" ||
             item.id === "services" ||

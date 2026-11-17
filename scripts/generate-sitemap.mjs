@@ -30,7 +30,7 @@ const serviceSlugs = [...servicesSource.matchAll(/slug:\s*"([^"]+)"/g)].map(
   (match) => `/services/${match[1]}`,
 );
 const paths = [
-  ...new Set(["/", "/about", "/contact", "/erp", "/services", "/projects", ...serviceSlugs]),
+  ...new Set(["/", "/ar", "/about", "/contact", "/erp", "/services", "/projects", ...serviceSlugs]),
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
   .map((path) => `  <url><loc>${origin}${path}</loc></url>`)

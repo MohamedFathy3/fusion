@@ -215,9 +215,7 @@ export function ShowcaseServices({ language }: { language: Language }) {
       >
         {services.map((service, index) => {
           const serviceName = service.name[language].trim();
-          const description = service.description[language]
-            .replace(/^\s*English:\s*/i, "")
-            .trim();
+          const description = service.description[language];
 
           return (
             <article className="service-card" key={service.id}>

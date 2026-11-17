@@ -24,3 +24,14 @@ export function getWhatsAppHref(value: string): string | null {
   if (digits.length < 8 || digits.length > 15) return null;
   return `https://wa.me/${digits}`;
 }
+
+export function getInternationalPhoneNumber(value: string): string | null {
+  const href = getWhatsAppHref(value);
+  if (!href) return null;
+
+  const url = new URL(href);
+  const digits =
+    url.hostname === "wa.me" ? url.pathname.slice(1) : url.searchParams.get("phone") || "";
+  const normalizedDigits = digits.replace(/\D/g, "");
+  return normalizedDigits ? `+${normalizedDigits}` : null;
+}

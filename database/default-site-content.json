@@ -81,7 +81,7 @@
           "en": "A platform for booking exhibition stands and sponsorships",
           "ar": "منصة لحجز بارتشن المعارض وخدماتها."
         },
-        "image": "https://viralzoom.tech/media/portfolio/BBBHXXM6IcoIs21zOYRBwK7mfCYiiuPrlv1RLdi7.jpg",
+        "image": "/media/portfolio/BBBHXXM6IcoIs21zOYRBwK7mfCYiiuPrlv1RLdi7.jpg",
         "link": "https://tlg.wsa-elite.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -98,7 +98,7 @@
           "en": "A secure platform for business payments and invoice settlements",
           "ar": "منصة آمنة لإدارة المدفوعات وتسوية الفواتير بين الشركات"
         },
-        "image": "https://viralzoom.tech/media/portfolio/4V6DLpTberDCb4gFQuWtlK9XOfzAyHjc08BI9mFp.jpg",
+        "image": "/media/portfolio/4V6DLpTberDCb4gFQuWtlK9XOfzAyHjc08BI9mFp.jpg",
         "link": "https://wsapay.wsa-elite.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -115,7 +115,7 @@
           "en": "An online learning platform specializing in Arabic language courses for middle and high school students.",
           "ar": "منصة تعليمية متخصصة في شرح اللغة العربية للمراحل الإعدادية والثانوية"
         },
-        "image": "https://viralzoom.tech/media/portfolio/Sbw2kZxwUxgxUV26JhbLOQZEU83MFPXM0q863OGA.png",
+        "image": "/media/portfolio/Sbw2kZxwUxgxUV26JhbLOQZEU83MFPXM0q863OGA.png",
         "link": "https://drahmedhusseinbio.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -132,7 +132,7 @@
           "en": "مجموعة متخصصة في التطوير العقاري والإنشاءات والخدمات",
           "ar": "مجموعة متخصصة في التطوير العقاري والإنشاءات والخدمات"
         },
-        "image": "https://viralzoom.tech/media/portfolio/JE9JkAUu5OWzH0Xxdl67atWv1zwDFDSvaIpQ48xN.png",
+        "image": "/media/portfolio/JE9JkAUu5OWzH0Xxdl67atWv1zwDFDSvaIpQ48xN.png",
         "link": "https://selimfaraggroup.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -143,13 +143,13 @@
         "id": "mahmoud-adel",
         "name": {
           "en": "Arabista",
-          "ar": "???????"
+          "ar": "أرابيستا"
         },
         "description": {
           "en": "An online learning platform specializing in Arabic language courses for middle and high school students.",
           "ar": "منصة تعليمية متخصصة في شرح اللغة العربية للمراحل الإعدادية والثانوية"
         },
-        "image": "https://viralzoom.tech/uploads/5860c4d0-8f0e-41e8-bfe2-8b2eb5489693.png",
+        "image": "/media/portfolio/NNkdlWmpzuJXKiSx5L1koyN4C2DXHWpvK6i7N73X.png",
         "link": "https://mrmahmoudadel.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -166,7 +166,7 @@
           "en": "A company specializing in engineering development",
           "ar": "شركة متخصصة في التطوير الهندسي"
         },
-        "image": "https://viralzoom.tech/media/portfolio/lCFV6KICtI7wt1SRD3kF6OoJUBcJtuht9dGsuWpU.png",
+        "image": "/media/portfolio/lCFV6KICtI7wt1SRD3kF6OoJUBcJtuht9dGsuWpU.png",
         "link": "https://oec-ksa.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -183,7 +183,7 @@
           "en": "A company specializing in international shipping, sea and air freight, and customs clearance",
           "ar": "شركة متخصصة في خدمات الشحن الدولي والنقل البحري والجوي والتخليص الجمركي"
         },
-        "image": "https://viralzoom.tech/media/portfolio/jc69xtXysr8IvbQh6pLMZAphKHTdkzVffSYGpsNa.jpg",
+        "image": "/media/portfolio/jc69xtXysr8IvbQh6pLMZAphKHTdkzVffSYGpsNa.jpg",
         "link": "https://cornerstonemarine.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -200,7 +200,7 @@
           "en": "A global network connecting freight forwarders and logistics companies to build business partnerships.",
           "ar": "شبكة عالمية لربط شركات الشحن والخدمات اللوجستية وتعزيز التعاون بينها"
         },
-        "image": "https://viralzoom.tech/media/portfolio/SVHwHIGNP5Gw7gavm7Qz3wVpWsWPtT9L1bTuuO30.jpg",
+        "image": "/media/portfolio/SVHwHIGNP5Gw7gavm7Qz3wVpWsWPtT9L1bTuuO30.jpg",
         "link": "https://wsa-elite.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -217,7 +217,7 @@
           "en": "A website project from the Star Plus portfolio.",
           "ar": "مشروع موقع إلكتروني من معرض أعمال Star Plus."
         },
-        "image": "https://viralzoom.tech/media/portfolio/hygoYlcd9i8jVlEtzTcJm9iX4Iw4p7bB5AocokfP.png",
+        "image": "/media/portfolio/hygoYlcd9i8jVlEtzTcJm9iX4Iw4p7bB5AocokfP.png",
         "link": "https://iamsoftwarepublishing.net/",
         "enabled": true,
         "projectCategory": "websites",
@@ -234,7 +234,7 @@
           "en": "A website project from the Star Plus portfolio.",
           "ar": "مشروع موقع إلكتروني من معرض أعمال Star Plus."
         },
-        "image": "https://viralzoom.tech/media/portfolio/62g3gJbvhsFSRSJWXBXT32sEJUT3RrjM5NjjTYAJ.png",
+        "image": "/media/portfolio/62g3gJbvhsFSRSJWXBXT32sEJUT3RrjM5NjjTYAJ.png",
         "link": "https://teachersmarkettest.dentin.cloud/",
         "enabled": true,
         "projectCategory": "websites",
@@ -251,7 +251,7 @@
           "en": "An online platform for showcasing and managing real estate and housing services",
           "ar": "منصة إلكترونية لعرض وإدارة العقارات والخدمات السكنية"
         },
-        "image": "https://viralzoom.tech/media/portfolio/jtjLubELcGhfcs8PieVEHTmTBc5gqX6MDrfu7zMm.png",
+        "image": "/media/portfolio/jtjLubELcGhfcs8PieVEHTmTBc5gqX6MDrfu7zMm.png",
         "link": "https://obourhouse.solunile.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -268,7 +268,7 @@
           "en": "A global federation uniting freight and logistics networks to strengthen collaboration and business opportunities.",
           "ar": "اتحاد عالمي يجمع شبكات الشحن والخدمات اللوجستية لتعزيز التعاون وتوسيع فرص الأعمال"
         },
-        "image": "https://viralzoom.tech/media/portfolio/rZ47qNj7yfrhqMt4gtupV3ZDO37xtNd752oK0NeJ.png",
+        "image": "/media/portfolio/rZ47qNj7yfrhqMt4gtupV3ZDO37xtNd752oK0NeJ.png",
         "link": "https://www.lnfederation.org/",
         "enabled": true,
         "projectCategory": "websites",
@@ -285,7 +285,7 @@
           "en": "A platform for organizing and managing WSA global network events and conferences",
           "ar": "منصة لتنظيم وإدارة فعاليات ومؤتمرات شبكة WSA العالمية"
         },
-        "image": "https://viralzoom.tech/media/portfolio/ZN9nsumsExwsQSqX78rVuP55lRbXFP7sbxCe3erA.png",
+        "image": "/media/portfolio/ZN9nsumsExwsQSqX78rVuP55lRbXFP7sbxCe3erA.png",
         "link": "https://events.wsa-network.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -302,7 +302,7 @@
           "en": "An educational platform providing academic guidance and study support for students",
           "ar": "منصة تعليمية متخصصة في تقديم خدمات الاستشارات والدعم الدراسي للطلاب"
         },
-        "image": "https://viralzoom.tech/media/portfolio/zH2ZlbPBkFYrE2yesnGBaMeDhPuvF8TicYMwILwl.png",
+        "image": "/media/portfolio/zH2ZlbPBkFYrE2yesnGBaMeDhPuvF8TicYMwILwl.png",
         "link": "https://rayastu.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -319,7 +319,7 @@
           "en": "An academy specializing in kickboxing, fitness, and self-defense training",
           "ar": "أكاديمية متخصصة في الكيك بوكسينج واللياقة البدنية والدفاع عن النفس"
         },
-        "image": "https://viralzoom.tech/media/portfolio/bp63JCWhk3N0U1VLcYCsUs35WWrCprn70dGxUxdP.png",
+        "image": "/media/portfolio/bp63JCWhk3N0U1VLcYCsUs35WWrCprn70dGxUxdP.png",
         "link": "https://www.teamhashash.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -336,7 +336,7 @@
           "en": "An online marketplace for buying, selling, and swapping new and used products",
           "ar": "منصة إلكترونية للبيع والشراء وتبديل المنتجات الجديدة والمستعملة"
         },
-        "image": "https://viralzoom.tech/media/portfolio/RrCOflmTXwWmLeQ4w0xlqWLpjtNauxdxQkGxWVGo.png",
+        "image": "/media/portfolio/RrCOflmTXwWmLeQ4w0xlqWLpjtNauxdxQkGxWVGo.png",
         "link": "https://4sw.app/",
         "enabled": true,
         "projectCategory": "websites",
@@ -353,7 +353,7 @@
           "en": "An investment company specializing in investment, business management, and startup development.",
           "ar": "شركة استثمارية متخصصة في الاستثمار وإدارة الأعمال ودعم الشركات الناشئة"
         },
-        "image": "https://viralzoom.tech/media/portfolio/SOnhXSJ4DC9u5VXSAoMV9LQkcPz32hAnwNvjnbQq.png",
+        "image": "/media/portfolio/SOnhXSJ4DC9u5VXSAoMV9LQkcPz32hAnwNvjnbQq.png",
         "link": "https://ar.saudiqb.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -370,7 +370,7 @@
           "en": "Eve’s Gym is a women-only fitness center offering workouts, swimming classes, and wellness services.",
           "ar": "إيفز جيم، مركز لياقة بدنية للسيدات يقدم تدريبات رياضية وسباحة وخدمات للياقة والصحة"
         },
-        "image": "https://viralzoom.tech/media/portfolio/plInu3DTNiuV7DnAE1SvCwx3VXmSoSKZz6jqEr0U.png",
+        "image": "/media/portfolio/plInu3DTNiuV7DnAE1SvCwx3VXmSoSKZz6jqEr0U.png",
         "link": "https://evegym.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -387,7 +387,7 @@
           "en": "A free learning platform offering skill development, school education, and entrepreneurship courses",
           "ar": "منصة تعليمية مجانية تقدم دورات لتطوير المهارات والتعليم المدرسي وريادة الأعمال"
         },
-        "image": "https://viralzoom.tech/media/portfolio/Ikjiycf6Ch3tfCuGx0WeJ6zpztCPddlv0XZK1s5E.png",
+        "image": "/media/portfolio/Ikjiycf6Ch3tfCuGx0WeJ6zpztCPddlv0XZK1s5E.png",
         "link": "https://ta3limy.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -404,7 +404,7 @@
           "en": "Air Cairo is an Egyptian airline offering domestic and international flights at competitive fares",
           "ar": "إير كايرو، شركة طيران مصرية تقدم رحلات داخلية ودولية بأسعار تنافسية"
         },
-        "image": "https://viralzoom.tech/media/portfolio/M85BzcZe2LK7BPyFyPq5yDxMEMk0e29RokfyI5Bd.jpg",
+        "image": "/media/portfolio/M85BzcZe2LK7BPyFyPq5yDxMEMk0e29RokfyI5Bd.jpg",
         "link": "https://aircairo.com/en-eg/",
         "enabled": true,
         "projectCategory": "websites",
@@ -421,7 +421,7 @@
           "en": "A company specializing in international shipping, sea and air freight, and customs clearance",
           "ar": "شركة متخصصة في خدمات الشحن الدولي والنقل البحري والجوي والتخليص الجمركي"
         },
-        "image": "https://viralzoom.tech/media/portfolio/4JibBNE0y9y858DCakEeeRUxDFdG3Txtd04rWBed.jpg",
+        "image": "/media/portfolio/4JibBNE0y9y858DCakEeeRUxDFdG3Txtd04rWBed.jpg",
         "link": "https://fast-track-shipping.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -438,7 +438,7 @@
           "en": "A digital marketing agency specializing in social media management, branding, and website and app development.",
           "ar": "شركة متخصصة في التسويق الإلكتروني، وإدارة السوشيال ميديا، وتصميم المواقع والتطبيقات"
         },
-        "image": "https://viralzoom.tech/media/portfolio/oyDDSyc9qmEXdElPv1lOMYMrU3kqjCCDa9TKIT5t.jpg",
+        "image": "/media/portfolio/oyDDSyc9qmEXdElPv1lOMYMrU3kqjCCDa9TKIT5t.jpg",
         "link": "https://branderaa.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -455,7 +455,7 @@
           "en": "An international self-development academy offering training courses and consultations in personal development and mental health.",
           "ar": "الأكاديمية الدولية لتطوير الذات، تقدم دورات تدريبية واستشارات في التنمية البشرية والصحة النفسية"
         },
-        "image": "https://viralzoom.tech/media/portfolio/VAP0ry4gkMD1btwqrNBOt0I5b7kNY5LJx8cW7nPL.jpg",
+        "image": "/media/portfolio/VAP0ry4gkMD1btwqrNBOt0I5b7kNY5LJx8cW7nPL.jpg",
         "link": "https://tatweerazat.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -472,7 +472,7 @@
           "en": "An e-commerce platform for pharmaceutical and medical supplies distribution to pharmacies",
           "ar": "منصة إلكترونية لشراء وتوزيع الأدوية والمستلزمات الطبية للصيدليات"
         },
-        "image": "https://viralzoom.tech/media/portfolio/GTDEDC7QFKBpFKBz89qWfoZ1Key8jnB8Gkc0DTMi.jpg",
+        "image": "/media/portfolio/GTDEDC7QFKBpFKBz89qWfoZ1Key8jnB8Gkc0DTMi.jpg",
         "link": "https://4eshopping.com/ar",
         "enabled": true,
         "projectCategory": "websites",
@@ -489,7 +489,7 @@
           "en": "A company specializing in international shipping, sea and air freight, and customs clearance",
           "ar": "شركة متخصصة في خدمات الشحن الدولي والنقل البحري والجوي والتخليص الجمركي"
         },
-        "image": "https://viralzoom.tech/media/portfolio/rSG9XPnqTMZXEBAWPgkTeJNHiFeZy8DlJXTYH7n4.jpg",
+        "image": "/media/portfolio/rSG9XPnqTMZXEBAWPgkTeJNHiFeZy8DlJXTYH7n4.jpg",
         "link": "https://freight-gate.com/",
         "enabled": true,
         "projectCategory": "websites",
@@ -506,7 +506,7 @@
           "en": "A UI/UX design project from the Star Plus portfolio.",
           "ar": "مشروع تصميم UI/UX من معرض أعمال Star Plus."
         },
-        "image": "https://viralzoom.tech/media/portfolio/kNalyfPZr3NFGmLfiSFXWiIeAOekzTtPhjhs6EYT.png",
+        "image": "/media/portfolio/kNalyfPZr3NFGmLfiSFXWiIeAOekzTtPhjhs6EYT.png",
         "link": "https://www.figma.com/design/TTmBkPCiXNqQiE8ghCl135/pharmacy-user?node-id=0-1&p=f&t=838Jti4AMgUXlM1q-0",
         "enabled": true,
         "projectCategory": "ui-ux",
@@ -523,7 +523,7 @@
           "en": "A UI/UX design project from the Star Plus portfolio.",
           "ar": "مشروع تصميم UI/UX من معرض أعمال Star Plus."
         },
-        "image": "https://viralzoom.tech/media/portfolio/mVdgrumhnXYQkGpqOpMDb9RWd5QBXmvwpBYsdPJv.png",
+        "image": "/media/portfolio/mVdgrumhnXYQkGpqOpMDb9RWd5QBXmvwpBYsdPJv.png",
         "link": "https://www.figma.com/design/yhL47dglUPXzirAh1v8EuV/Travel-booking-project?node-id=0-1&p=f&t=EHxhNXWGEMuCuABm-0",
         "enabled": true,
         "projectCategory": "ui-ux",
@@ -540,7 +540,7 @@
           "en": "A UI/UX design project from the Star Plus portfolio.",
           "ar": "مشروع تصميم UI/UX من معرض أعمال Star Plus."
         },
-        "image": "https://viralzoom.tech/media/portfolio/mjTgdIsB3aozkQLOGmP45I4zElztn31AFHEVF9Wn.png",
+        "image": "/media/portfolio/mjTgdIsB3aozkQLOGmP45I4zElztn31AFHEVF9Wn.png",
         "link": "https://www.figma.com/design/WDgj13EozoQNxUZhrWl8qx/%D8%A8%D9%8A%D8%B7%D8%B1%D9%8A?node-id=4-1438&p=f&t=jjvaCKYnabCTcFDf-0",
         "enabled": true,
         "projectCategory": "ui-ux",
@@ -557,7 +557,7 @@
           "en": "A UI/UX design project from the Star Plus portfolio.",
           "ar": "مشروع تصميم UI/UX من معرض أعمال Star Plus."
         },
-        "image": "https://viralzoom.tech/media/portfolio/nPMPMlZRvOoSUNwYyrqHCFVbK0E9pkrf3fltGfWG.png",
+        "image": "/media/portfolio/nPMPMlZRvOoSUNwYyrqHCFVbK0E9pkrf3fltGfWG.png",
         "link": "https://www.figma.com/design/0sWM1dz55WFWOlBXII3N3p/%D9%86%D8%AD%D9%84%D8%A9?node-id=0-1&p=f&t=QcDbRp58PnAzsQci-0",
         "enabled": true,
         "projectCategory": "ui-ux",
@@ -574,7 +574,7 @@
           "en": "A UI/UX design project from the Star Plus portfolio.",
           "ar": "مشروع تصميم UI/UX من معرض أعمال Star Plus."
         },
-        "image": "https://viralzoom.tech/media/portfolio/xoMq59jZO4LEfmRoQSGUpnE2fy1UxzLvY8bzOIlx.png",
+        "image": "/media/portfolio/xoMq59jZO4LEfmRoQSGUpnE2fy1UxzLvY8bzOIlx.png",
         "link": "https://www.figma.com/design/Nh2UsW9hJFYdJxdrfEI256/%D8%AA%D8%B1%D9%8A%D9%86%D8%AF%D9%8A%D9%88%D9%84?node-id=0-1&p=f&t=vmUtX1xm04HhxtAm-0",
         "enabled": true,
         "projectCategory": "ui-ux",
@@ -591,7 +591,7 @@
           "en": "A UI/UX design project from the Star Plus portfolio.",
           "ar": "مشروع تصميم UI/UX من معرض أعمال Star Plus."
         },
-        "image": "https://viralzoom.tech/media/portfolio/Wl9zca9Ts2HxgrwNkQpk6da4JQoaM3jsfL5UClRw.png",
+        "image": "/media/portfolio/Wl9zca9Ts2HxgrwNkQpk6da4JQoaM3jsfL5UClRw.png",
         "link": "https://www.figma.com/design/ZqegbGGSSQA5iBBoPWyKOA/socaliz_Last_version?node-id=0-1&p=f&t=CMgbPvGK4XoKm4Zk-0",
         "enabled": true,
         "projectCategory": "ui-ux",
@@ -632,7 +632,7 @@
         "id": "client-mahmoud-adel",
         "name": {
           "en": "Arabista",
-          "ar": "???????"
+          "ar": "أرابيستا"
         },
         "description": {
           "en": "Website project client",
@@ -883,7 +883,7 @@
     ],
     "contact": {
       "email": "",
-      "phone": "01064621943",
+      "phone": "+201064621943",
       "whatsapp": "",
       "address": {
         "en": "",
@@ -1716,8 +1716,8 @@
             "ar": "خلّينا نتواصل"
           },
           "phoneFallback": {
-            "en": "01064621943",
-            "ar": "01064621943"
+            "en": "+201064621943",
+            "ar": "+201064621943"
           },
           "whatsapp": {
             "en": "WhatsApp",

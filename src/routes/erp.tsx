@@ -27,7 +27,8 @@ import type { Language, SectionId } from "@/components/showcase/types";
 import { useCMS } from "@/lib/cms";
 import { getWhatsAppHref } from "@/lib/whatsapp";
 import { absoluteSiteAsset, canonicalUrl } from "@/lib/seo";
-import { loadSiteConfig } from "@/lib/cms-loader";
+import homeLogo from "@/assets/logo.png";
+import homeSocialImage from "@/assets/Websites & Applications Tech Workspace.png";
 
 const trialUrl = "https://acsa.professionalacademyedu.com/signup";
 const loginUrl = "https://acsa.professionalacademyedu.com/auth";
@@ -251,13 +252,13 @@ function getSalesWhatsAppHref(number: string, language: Language, packageName?: 
 
 export const Route = createFileRoute("/erp")({
   component: ErpPage,
-  loader: async () => ({ siteConfig: await loadSiteConfig() }),
-  head: ({ loaderData }) => {
+  head: () => {
     const title = "Fusion X ERP | Business ERP for Sales & Inventory";
     const description =
       "Manage sales, inventory, purchasing, finance, customer follow-up and branches with Fusion X ERP, a business platform with dedicated workflows for factories and projects.";
     const url = canonicalUrl("/erp");
-    const logo = absoluteSiteAsset(loaderData?.siteConfig.brand.logo ?? "");
+    const logo = absoluteSiteAsset(homeLogo);
+    const socialImage = absoluteSiteAsset(homeSocialImage);
 
     return {
       links: [{ rel: "canonical", href: url }],
@@ -269,12 +270,12 @@ export const Route = createFileRoute("/erp")({
         { property: "og:type", content: "website" },
         { property: "og:url", content: url },
         { property: "og:locale", content: "en_EG" },
-        { property: "og:image", content: logo },
-        { property: "og:image:alt", content: "Fusion X ERP business software" },
+        { property: "og:image", content: socialImage },
+        { property: "og:image:alt", content: "Fusion X.tech websites and ERP software" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
-        { name: "twitter:image", content: logo },
+        { name: "twitter:image", content: socialImage },
       ],
       scripts: [
         {

@@ -16,6 +16,7 @@ import {
 import viralzoomPortfolio from "@/assets/viralzoom-projects.asset.json";
 import websiteClientLogos from "@/assets/website-client-logos.asset.json";
 import fusionLogo from "@/assets/logo.png";
+import { getInternationalPhoneNumber } from "@/lib/whatsapp";
 import heroPoster from "@/assets/Websites & Applications Tech Workspace.png";
 import heroVideo from "@/assets/Software_company_hero_video_crea…_20261023184930.mp4?url";
 
@@ -114,11 +115,13 @@ function importedProjectCategory(category: string): ProjectCategoryId {
   throw new Error(`Unsupported imported project category: ${category}`);
 }
 
+const localProjectImages = new Map(baseProjects.map((project) => [project.slug, project.image]));
+
 const importedPortfolio: EditableItem[] = viralzoomPortfolio.projects.map((project) => ({
   id: project.id,
   name: project.name,
   description: project.description,
-  image: project.image.url,
+  image: localProjectImages.get(project.id) ?? project.image.url,
   link: project.url,
   enabled: true,
   projectCategory: importedProjectCategory(project.category),
@@ -602,7 +605,7 @@ const legacyConfig: SiteConfig = {
         mapCoordinate: { en: "CREATIVE CONNECTIONS — EVERYWHERE", ar: "تواصل إبداعي — في كل مكان" },
         contactSectionLabel: { en: "Contact details", ar: "بيانات التواصل" },
         connectFallback: { en: "Let's connect", ar: "خلّينا نتواصل" },
-        phoneFallback: { en: "01222291024", ar: "01222291024" },
+        phoneFallback: { en: "+201064621943", ar: "+201064621943" },
         whatsapp: { en: "WhatsApp", ar: "واتساب" },
       },
       serviceDetail: {
@@ -752,7 +755,7 @@ export const initialConfig: SiteConfig = {
   clients: importedClientLogos,
   contact: {
     email: "",
-    phone: "01064621943",
+    phone: "+201064621943",
     whatsapp: "",
     address: { en: "", ar: "" },
   },
@@ -1104,7 +1107,7 @@ export const initialConfig: SiteConfig = {
           en: "FUSION X.TECH · SOFTWARE & DIGITAL SOLUTIONS",
           ar: "Fusion X.tech · حلول برمجية ورقمية",
         },
-        phoneFallback: { en: "01064621943", ar: "01064621943" },
+        phoneFallback: { en: "+201064621943", ar: "+201064621943" },
       },
     },
   },
@@ -1209,8 +1212,108 @@ export function isSiteConfig(value: unknown): value is SiteConfig {
   );
 }
 
+function cleanCmsCopy(value: string) {
+  return value.replace(/[ \t]+/g, " ").trim();
+}
+
+function normalizeEditableItem(item: EditableItem): EditableItem {
+  const englishName = cleanCmsCopy(item.name.en);
+  const arabicName = cleanCmsCopy(item.name.ar);
+  return {
+    ...item,
+    name: {
+      en: englishName,
+      ar: englishName.toLowerCase() === "arabista" && /^\?+$/.test(arabicName)
+        ? "أرابيستا"
+        : arabicName,
+    },
+    description: {
+      en: cleanCmsCopy(item.description.en.replace(/^\s*English:\s*/i, "")),
+      ar: cleanCmsCopy(item.description.ar.replace(/^\s*English:\s*/i, "")),
+    },
+  };
+}
+
+function normalizePortfolioItem(item: EditableItem): EditableItem {
+  const localImage = localProjectImages.get(item.id);
+  const image =
+    localImage && item.image.startsWith("https://viralzoom.tech/")
+      ? localImage
+      : item.image;
+  return normalizeEditableItem({ ...item, image });
+}
+
 export function mergeSiteConfig(saved: SiteConfig): SiteConfig {
   const savedPages = saved.content?.pages;
+  const savedHome = savedPages?.home;
+  const currentHome = initialConfig.content.pages.home;
+  const homeSeoTitle = savedHome?.seoTitle ?? currentHome.seoTitle;
+  const homeSeoDescription = savedHome?.seoDescription ?? currentHome.seoDescription;
+  const oldDescriptions = {
+    en: [
+      "Ideas that make your brand impossible to ignore.",
+      "We build practical websites, applications and software solutions for ambitious businesses.",
+    ],
+    ar: [
+      "أفكار تجعل علامتك التجارية مستحيلة التجاهل.",
+      "نبني مواقع وتطبيقات وحلولًا برمجية عملية للشركات الطموحة.",
+    ],
+  };
+  const home = {
+    ...currentHome,
+    ...savedHome,
+    seoTitle: {
+      en:
+        cleanCmsCopy(homeSeoTitle.en) === "Fusion X.tech"
+          ? currentHome.seoTitle.en
+          : cleanCmsCopy(homeSeoTitle.en) || currentHome.seoTitle.en,
+      ar:
+        cleanCmsCopy(homeSeoTitle.ar) === "Fusion X.tech"
+          ? currentHome.seoTitle.ar
+          : cleanCmsCopy(homeSeoTitle.ar) || currentHome.seoTitle.ar,
+    },
+    seoDescription: {
+      en:
+        oldDescriptions.en.includes(cleanCmsCopy(homeSeoDescription.en)) ||
+        !cleanCmsCopy(homeSeoDescription.en)
+          ? currentHome.seoDescription.en
+          : cleanCmsCopy(homeSeoDescription.en),
+      ar:
+        oldDescriptions.ar.includes(cleanCmsCopy(homeSeoDescription.ar)) ||
+        !cleanCmsCopy(homeSeoDescription.ar)
+          ? currentHome.seoDescription.ar
+          : cleanCmsCopy(homeSeoDescription.ar),
+    },
+    servicesHeading: {
+      ...currentHome.servicesHeading,
+      ...savedHome?.servicesHeading,
+      en:
+        cleanCmsCopy(savedHome?.servicesHeading?.en ?? "") === "Our Services"
+          ? currentHome.servicesHeading.en
+          : cleanCmsCopy(savedHome?.servicesHeading?.en || currentHome.servicesHeading.en),
+      ar:
+        cleanCmsCopy(savedHome?.servicesHeading?.ar ?? "") === "خدماتنا"
+          ? currentHome.servicesHeading.ar
+          : cleanCmsCopy(savedHome?.servicesHeading?.ar || currentHome.servicesHeading.ar),
+    },
+  };
+  const savedHeroTitle = saved.hero?.title;
+  const oldHeroTitles = {
+    en: ["", "Software & Digital Solutions", "Fusion X.tech —", "Fusion X.tech -"],
+    ar: ["", "البرمجيات والحلول الرقمية", "Fusion X.tech —", "Fusion X.tech -"],
+  };
+  const homeTitle = {
+    en:
+      oldHeroTitles.en.includes(cleanCmsCopy(savedHeroTitle?.en ?? ""))
+        ? initialConfig.hero.title.en
+        : cleanCmsCopy(savedHeroTitle?.en ?? initialConfig.hero.title.en),
+    ar:
+      oldHeroTitles.ar.includes(cleanCmsCopy(savedHeroTitle?.ar ?? ""))
+        ? initialConfig.hero.title.ar
+        : cleanCmsCopy(savedHeroTitle?.ar ?? initialConfig.hero.title.ar),
+  };
+  const savedPhone = saved.contact?.phone ?? initialConfig.contact.phone;
+  const internationalPhone = getInternationalPhoneNumber(savedPhone);
   return {
     ...initialConfig,
     ...saved,
@@ -1218,7 +1321,7 @@ export function mergeSiteConfig(saved: SiteConfig): SiteConfig {
     hero: {
       ...initialConfig.hero,
       ...saved.hero,
-      title: { ...initialConfig.hero.title, ...saved.hero?.title },
+      title: { ...initialConfig.hero.title, ...saved.hero?.title, ...homeTitle },
       subtitle: { ...initialConfig.hero.subtitle, ...saved.hero?.subtitle },
       video: saved.hero?.video || initialConfig.hero.video,
       poster: saved.hero?.poster || initialConfig.hero.poster,
@@ -1227,6 +1330,7 @@ export function mergeSiteConfig(saved: SiteConfig): SiteConfig {
     contact: {
       ...initialConfig.contact,
       ...saved.contact,
+      phone: internationalPhone ?? cleanCmsCopy(savedPhone),
       address: { ...initialConfig.contact.address, ...saved.contact?.address },
     },
     content: {
@@ -1234,10 +1338,51 @@ export function mergeSiteConfig(saved: SiteConfig): SiteConfig {
       ...saved.content,
       about: { ...initialConfig.content.about, ...saved.content?.about },
       process: { ...initialConfig.content.process, ...saved.content?.process },
-      seo: { ...initialConfig.content.seo, ...saved.content?.seo },
+      seo: {
+        ...initialConfig.content.seo,
+        ...saved.content?.seo,
+        homeTitle: {
+          ...initialConfig.content.seo.homeTitle,
+          ...saved.content?.seo?.homeTitle,
+          en:
+            cleanCmsCopy(saved.content?.seo?.homeTitle?.en ?? "") === "Fusion X.tech"
+              ? initialConfig.content.seo.homeTitle.en
+              : cleanCmsCopy(
+                  saved.content?.seo?.homeTitle?.en || initialConfig.content.seo.homeTitle.en,
+                ),
+          ar:
+            cleanCmsCopy(saved.content?.seo?.homeTitle?.ar ?? "") === "Fusion X.tech"
+              ? initialConfig.content.seo.homeTitle.ar
+              : cleanCmsCopy(
+                  saved.content?.seo?.homeTitle?.ar || initialConfig.content.seo.homeTitle.ar,
+                ),
+        },
+        homeDescription: {
+          ...initialConfig.content.seo.homeDescription,
+          ...saved.content?.seo?.homeDescription,
+          en:
+            oldDescriptions.en.includes(
+              cleanCmsCopy(saved.content?.seo?.homeDescription?.en ?? ""),
+            ) || !cleanCmsCopy(saved.content?.seo?.homeDescription?.en ?? "")
+              ? initialConfig.content.seo.homeDescription.en
+              : cleanCmsCopy(
+                  saved.content?.seo?.homeDescription?.en ||
+                    initialConfig.content.seo.homeDescription.en,
+                ),
+          ar:
+            oldDescriptions.ar.includes(
+              cleanCmsCopy(saved.content?.seo?.homeDescription?.ar ?? ""),
+            ) || !cleanCmsCopy(saved.content?.seo?.homeDescription?.ar ?? "")
+              ? initialConfig.content.seo.homeDescription.ar
+              : cleanCmsCopy(
+                  saved.content?.seo?.homeDescription?.ar ||
+                    initialConfig.content.seo.homeDescription.ar,
+                ),
+        },
+      },
       pages: {
         common: { ...initialConfig.content.pages.common, ...savedPages?.common },
-        home: { ...initialConfig.content.pages.home, ...savedPages?.home },
+        home,
         about: { ...initialConfig.content.pages.about, ...savedPages?.about },
         services: { ...initialConfig.content.pages.services, ...savedPages?.services },
         projects: { ...initialConfig.content.pages.projects, ...savedPages?.projects },
@@ -1252,9 +1397,15 @@ export function mergeSiteConfig(saved: SiteConfig): SiteConfig {
         },
       },
     },
-    services: Array.isArray(saved.services) ? saved.services : initialConfig.services,
-    portfolio: Array.isArray(saved.portfolio) ? saved.portfolio : initialConfig.portfolio,
-    clients: Array.isArray(saved.clients) ? saved.clients : initialConfig.clients,
+    services: (Array.isArray(saved.services) ? saved.services : initialConfig.services).map(
+      normalizeEditableItem,
+    ),
+    portfolio: (Array.isArray(saved.portfolio) ? saved.portfolio : initialConfig.portfolio).map(
+      normalizePortfolioItem,
+    ),
+    clients: (Array.isArray(saved.clients) ? saved.clients : initialConfig.clients).map(
+      normalizeEditableItem,
+    ),
   };
 }
 
