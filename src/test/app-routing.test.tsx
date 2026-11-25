@@ -154,6 +154,7 @@ describe("App routing", () => {
 
   it("provides crawlable English and Arabic home metadata", () => {
     const arabicHead = getHomeRouteHead(initialConfig, "ar");
+    const englishHead = getHomeRouteHead(initialConfig, "en");
 
     expect(arabicHead.links).toContainEqual({
       rel: "canonical",
@@ -180,6 +181,13 @@ describe("App routing", () => {
           "property" in meta &&
           meta.property === "og:image" &&
           meta.content.includes("Websites"),
+      ),
+    ).toBe(true);
+    expect(
+      englishHead.scripts?.some(
+      (script) =>
+        script.children.includes('"@type":"WebSite"') &&
+        script.children.includes('"alternateName":["Fusion Teck","Fusion.teck"]'),
       ),
     ).toBe(true);
   });
