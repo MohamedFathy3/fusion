@@ -21,9 +21,6 @@ export function ShowcaseHero({ language }: { language: Language }) {
     (language === "ar"
       ? "مواقع وتطبيقات وحلول ERP للشركات الطموحة"
       : "Websites, Apps & ERP Solutions for Ambitious Businesses");
-  const heroTagline =
-    config.hero.subtitle[language].trim() ||
-    (language === "ar" ? "ابنِ بذكاء. وانطلق للأمام." : "Build smarter. Move forward.");
 
   const toggleVideo = async () => {
     const video = videoRef.current;
@@ -83,10 +80,9 @@ export function ShowcaseHero({ language }: { language: Language }) {
           d="M0 60 C320 100 480 180 750 156 C1040 133 1210 65 1440 58 L1440 180 L0 180 Z"
         />
       </svg>
-      <div className="hero-copy-overlay">
-        <h1 id="home-hero-title">{heroTitle}</h1>
-        <p>{heroTagline}</p>
-      </div>
+      <h1 id="home-hero-title" className="sr-only">
+        {heroTitle}
+      </h1>
       <img
         src={config.brand.whiteLogo || whiteLogo.url}
         className="video-brand"

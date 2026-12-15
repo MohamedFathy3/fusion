@@ -90,7 +90,7 @@ function ProjectDetailPage() {
       description: { en: "", ar: "" },
     };
   const projectExists = ready ? Boolean(liveProject) : Boolean(routeData.project);
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>("ar");
   const [darkMode, setDarkMode] = useState(true);
   const [animateCommunityGrowth, setAnimateCommunityGrowth] = useState(false);
   const [animatePerformance, setAnimatePerformance] = useState(false);
@@ -181,7 +181,7 @@ function ProjectDetailPage() {
   useEffect(() => {
     try {
       setDarkMode(localStorage.getItem("fusionxtech-theme") !== "light");
-      setLanguage(localStorage.getItem("fusionxtech-language") === "ar" ? "ar" : "en");
+      setLanguage(localStorage.getItem("fusionxtech-language") === "en" ? "en" : "ar");
     } catch {
       // Keep the default language and dark mode when storage is unavailable.
     }

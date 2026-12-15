@@ -4,7 +4,7 @@ import { loadSiteConfig } from "@/lib/cms-loader";
 import { getOrderRouteHead } from "@/lib/order-seo";
 
 export const Route = createFileRoute("/order")({
-  component: () => <OrderPage initialLanguage="en" />,
+  component: () => <OrderPage initialLanguage="ar" />,
   loader: async () => ({ siteConfig: await loadSiteConfig() }),
-  head: () => getOrderRouteHead("en"),
+  head: () => getOrderRouteHead("ar"),
 });

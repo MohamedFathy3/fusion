@@ -32,7 +32,7 @@ export const Route = createFileRoute("/contact/")({
 
 function ContactPage() {
   const { config } = useCMS();
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>("ar");
   const [darkMode, setDarkMode] = useState(true);
   const navigate = useNavigate();
   const ar = language === "ar";
@@ -41,7 +41,7 @@ function ContactPage() {
   useEffect(() => {
     try {
       setDarkMode(localStorage.getItem("fusionxtech-theme") !== "light");
-      setLanguage(localStorage.getItem("fusionxtech-language") === "ar" ? "ar" : "en");
+      setLanguage(localStorage.getItem("fusionxtech-language") === "en" ? "en" : "ar");
     } catch {
       // Keep the default language and dark mode when storage is unavailable.
     }

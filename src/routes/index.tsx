@@ -33,7 +33,7 @@ const HOME_SEO = {
 } as const;
 
 export function getHomeRouteHead(siteConfig: SiteConfig | undefined, language: Language) {
-  const pageUrl = canonicalUrl(language === "ar" ? "/ar" : "/");
+  const pageUrl = canonicalUrl(language === "ar" ? "/" : "/en");
   const title = HOME_SEO[language].title;
   const description = HOME_SEO[language].description;
   const logo = absoluteSiteAsset(homeLogo);
@@ -46,8 +46,8 @@ export function getHomeRouteHead(siteConfig: SiteConfig | undefined, language: L
   return {
     links: [
       { rel: "canonical", href: pageUrl },
-      { rel: "alternate", hrefLang: "en", href: canonicalUrl("/") },
-      { rel: "alternate", hrefLang: "ar", href: canonicalUrl("/ar") },
+      { rel: "alternate", hrefLang: "ar", href: canonicalUrl("/") },
+      { rel: "alternate", hrefLang: "en", href: canonicalUrl("/en") },
       { rel: "alternate", hrefLang: "x-default", href: canonicalUrl("/") },
     ],
     meta: [
@@ -89,15 +89,16 @@ export function getHomeRouteHead(siteConfig: SiteConfig | undefined, language: L
           logo,
           description,
           telephone: phone || undefined,
-          contactPoint: phone || whatsappUrl
-            ? {
-                "@type": "ContactPoint",
-                telephone: phone || undefined,
-                url: whatsappUrl || undefined,
-                contactType: "sales",
-                availableLanguage: ["Arabic", "English"],
-              }
-            : undefined,
+          contactPoint:
+            phone || whatsappUrl
+              ? {
+                  "@type": "ContactPoint",
+                  telephone: phone || undefined,
+                  url: whatsappUrl || undefined,
+                  contactType: "sales",
+                  availableLanguage: ["Arabic", "English"],
+                }
+              : undefined,
           address: {
             "@type": "PostalAddress",
             addressLocality: "Cairo",
@@ -117,11 +118,11 @@ export function getHomeRouteHead(siteConfig: SiteConfig | undefined, language: L
 export const Route = createFileRoute("/")({
   component: Index,
   loader: async () => ({ siteConfig: await loadSiteConfig() }),
-  head: ({ loaderData }) => getHomeRouteHead(loaderData?.siteConfig, "en"),
+  head: ({ loaderData }) => getHomeRouteHead(loaderData?.siteConfig, "ar"),
 });
 
 function Index() {
-  return <HomeShowcase initialLanguage="en" />;
+  return <HomeShowcase initialLanguage="ar" />;
 }
 
 export function HomeShowcase({ initialLanguage }: { initialLanguage: Language }) {
@@ -195,7 +196,7 @@ export function HomeShowcase({ initialLanguage }: { initialLanguage: Language })
           } catch {
             // The switch still works without storage.
           }
-          window.location.assign(next === "ar" ? "/ar" : "/");
+          window.location.assign(next === "ar" ? "/" : "/en");
         }}
       />
       <main>

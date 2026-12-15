@@ -103,11 +103,11 @@ export function OrderPage({ initialLanguage }: { initialLanguage: Language }) {
     } catch {
       // Navigation still switches the language without storage.
     }
-    void navigate({ to: next === "ar" ? "/ar/order" : "/order" });
+    void navigate({ to: next === "ar" ? "/order" : "/en/order" });
   };
 
   const navigateToSection = (id: SectionId) => {
-    void navigate({ to: ar ? "/ar" : "/", hash: id });
+    void navigate({ to: ar ? "/" : "/en", hash: id });
   };
 
   const backToTop = () => {

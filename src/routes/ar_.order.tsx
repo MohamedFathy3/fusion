@@ -1,10 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { OrderPage } from "@/components/order/order-page";
-import { loadSiteConfig } from "@/lib/cms-loader";
-import { getOrderRouteHead } from "@/lib/order-seo";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Arabic is now the default language and lives at "/order"; keep old links working.
 export const Route = createFileRoute("/ar_/order")({
-  component: () => <OrderPage initialLanguage="ar" />,
-  loader: async () => ({ siteConfig: await loadSiteConfig() }),
-  head: () => getOrderRouteHead("ar"),
+  beforeLoad: () => {
+    throw redirect({ to: "/order", statusCode: 301 });
+  },
 });

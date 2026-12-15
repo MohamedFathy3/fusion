@@ -37,8 +37,8 @@ export function ShowcaseHeader({
   const { config } = useCMS();
   const [menuOpen, setMenuOpen] = useState(false);
   const ar = language === "ar";
-  const homePath = ar ? "/ar" : "/";
-  const orderPath = ar ? "/ar/order" : "/order";
+  const homePath = ar ? "/" : "/en";
+  const orderPath = ar ? "/order" : "/en/order";
   const t = (english: string, arabic: string) => translate(language, english, arabic);
 
   const navigate = (id: SectionId) => {

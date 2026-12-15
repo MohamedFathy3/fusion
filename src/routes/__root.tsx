@@ -116,7 +116,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const arabic = pathname === "/ar" || pathname.startsWith("/ar/");
+  const english = pathname === "/en" || pathname.startsWith("/en/");
+  const arabic = !english;
   return (
     <html lang={arabic ? "ar" : "en"} dir={arabic ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
@@ -131,7 +132,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try { const ar = location.pathname === "/ar" || location.pathname.startsWith("/ar/"); document.documentElement.lang = ar ? "ar" : "en"; document.documentElement.dir = ar ? "rtl" : "ltr"; document.documentElement.classList.toggle("dark", localStorage.getItem("fusionxtech-theme") !== "light"); } catch { document.documentElement.classList.add("dark"); }',
+              'try { const p = location.pathname; let en = p === "/en" || p.startsWith("/en/"); if (!en && p !== "/" && p !== "/order" && localStorage.getItem("fusionxtech-language") === "en") en = true; const ar = !en; document.documentElement.lang = ar ? "ar" : "en"; document.documentElement.dir = ar ? "rtl" : "ltr"; document.documentElement.classList.toggle("dark", localStorage.getItem("fusionxtech-theme") !== "light"); } catch { document.documentElement.classList.add("dark"); }',
           }}
         />
         <HeadContent />

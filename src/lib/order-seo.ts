@@ -4,17 +4,17 @@ import { ORDER_FAQS, ORDER_SEO, ORDER_SERVICES } from "@/lib/order-config";
 import { absoluteSiteAsset, canonicalUrl } from "@/lib/seo";
 
 export function getOrderRouteHead(language: Language) {
-  const path = language === "ar" ? "/ar/order" : "/order";
+  const path = language === "ar" ? "/order" : "/en/order";
   const pageUrl = canonicalUrl(path);
   const { title, description } = ORDER_SEO[language];
   const image = absoluteSiteAsset(homeSocialImage);
-  const home = canonicalUrl(language === "ar" ? "/ar" : "/");
+  const home = canonicalUrl(language === "ar" ? "/" : "/en");
 
   return {
     links: [
       { rel: "canonical", href: pageUrl },
-      { rel: "alternate", hrefLang: "en", href: canonicalUrl("/order") },
-      { rel: "alternate", hrefLang: "ar", href: canonicalUrl("/ar/order") },
+      { rel: "alternate", hrefLang: "ar", href: canonicalUrl("/order") },
+      { rel: "alternate", hrefLang: "en", href: canonicalUrl("/en/order") },
       { rel: "alternate", hrefLang: "x-default", href: canonicalUrl("/order") },
     ],
     meta: [

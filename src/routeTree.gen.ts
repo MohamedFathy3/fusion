@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ArRouteImport } from './routes/ar'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EnRouteImport } from './routes/en'
 import { Route as ErpRouteImport } from './routes/erp'
 import { Route as OrderRouteImport } from './routes/order'
 import { Route as ProjectsRouteImport } from './routes/projects'
@@ -21,6 +22,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as AboutIndexRouteImport } from './routes/about.index'
 import { Route as ArOrderRouteImport } from './routes/ar_.order'
 import { Route as ContactIndexRouteImport } from './routes/contact.index'
+import { Route as EnOrderRouteImport } from './routes/en_.order'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
@@ -49,6 +51,11 @@ const ArRoute = ArRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ErpRoute = ErpRouteImport.update({
@@ -86,6 +93,11 @@ const ContactIndexRoute = ContactIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ContactRoute,
 } as any)
+const EnOrderRoute = EnOrderRouteImport.update({
+  id: '/en_/order',
+  path: '/en/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -113,11 +125,13 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/ar': typeof ArRoute
   '/contact': typeof ContactRouteWithChildren
+  '/en': typeof EnRoute
   '/erp': typeof ErpRoute
   '/order': typeof OrderRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
   '/ar/order': typeof ArOrderRoute
+  '/en/order': typeof EnOrderRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/about/': typeof AboutIndexRoute
@@ -129,9 +143,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/ar': typeof ArRoute
+  '/en': typeof EnRoute
   '/erp': typeof ErpRoute
   '/order': typeof OrderRoute
   '/ar/order': typeof ArOrderRoute
+  '/en/order': typeof EnOrderRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/about': typeof AboutIndexRoute
@@ -146,11 +162,13 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/ar': typeof ArRoute
   '/contact': typeof ContactRouteWithChildren
+  '/en': typeof EnRoute
   '/erp': typeof ErpRoute
   '/order': typeof OrderRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
   '/ar_/order': typeof ArOrderRoute
+  '/en_/order': typeof EnOrderRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/about/': typeof AboutIndexRoute
@@ -166,11 +184,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ar'
     | '/contact'
+    | '/en'
     | '/erp'
     | '/order'
     | '/projects'
     | '/services'
     | '/ar/order'
+    | '/en/order'
     | '/projects/$slug'
     | '/services/$slug'
     | '/about/'
@@ -182,9 +202,11 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/ar'
+    | '/en'
     | '/erp'
     | '/order'
     | '/ar/order'
+    | '/en/order'
     | '/projects/$slug'
     | '/services/$slug'
     | '/about'
@@ -198,11 +220,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ar'
     | '/contact'
+    | '/en'
     | '/erp'
     | '/order'
     | '/projects'
     | '/services'
     | '/ar_/order'
+    | '/en_/order'
     | '/projects/$slug'
     | '/services/$slug'
     | '/about/'
@@ -217,11 +241,13 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   ArRoute: typeof ArRoute
   ContactRoute: typeof ContactRouteWithChildren
+  EnRoute: typeof EnRoute
   ErpRoute: typeof ErpRoute
   OrderRoute: typeof OrderRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ServicesRoute: typeof ServicesRouteWithChildren
   ArOrderRoute: typeof ArOrderRoute
+  EnOrderRoute: typeof EnOrderRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -259,6 +285,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/erp': {
@@ -309,6 +342,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/contact/'
       preLoaderRoute: typeof ContactIndexRouteImport
       parentRoute: typeof ContactRoute
+    }
+    '/en_/order': {
+      id: '/en_/order'
+      path: '/en/order'
+      fullPath: '/en/order'
+      preLoaderRoute: typeof EnOrderRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/projects/': {
       id: '/projects/'
@@ -396,11 +436,13 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   ArRoute: ArRoute,
   ContactRoute: ContactRouteWithChildren,
+  EnRoute: EnRoute,
   ErpRoute: ErpRoute,
   OrderRoute: OrderRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ServicesRoute: ServicesRouteWithChildren,
   ArOrderRoute: ArOrderRoute,
+  EnOrderRoute: EnOrderRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,13 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { HomeShowcase, getHomeRouteHead } from "@/routes/index";
-import { loadSiteConfig } from "@/lib/cms-loader";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Arabic is now the default language and lives at "/"; keep old /ar links working.
 export const Route = createFileRoute("/ar")({
-  component: ArabicHome,
-  loader: async () => ({ siteConfig: await loadSiteConfig() }),
-  head: ({ loaderData }) => getHomeRouteHead(loaderData?.siteConfig, "ar"),
+  beforeLoad: () => {
+    throw redirect({ to: "/", statusCode: 301 });
+  },
 });
-
-function ArabicHome() {
-  return <HomeShowcase initialLanguage="ar" />;
-}

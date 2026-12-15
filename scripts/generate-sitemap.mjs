@@ -32,9 +32,9 @@ const serviceSlugs = [...servicesSource.matchAll(/slug:\s*"([^"]+)"/g)].map(
 const paths = [
   ...new Set([
     "/",
-    "/ar",
+    "/en",
     "/order",
-    "/ar/order",
+    "/en/order",
     "/about",
     "/contact",
     "/erp",

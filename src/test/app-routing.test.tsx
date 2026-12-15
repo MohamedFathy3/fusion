@@ -158,17 +158,17 @@ describe("App routing", () => {
 
     expect(arabicHead.links).toContainEqual({
       rel: "canonical",
-      href: "https://fusionteck.online/ar",
-    });
-    expect(arabicHead.links).toContainEqual({
-      rel: "alternate",
-      hrefLang: "en",
       href: "https://fusionteck.online/",
     });
     expect(arabicHead.links).toContainEqual({
       rel: "alternate",
+      hrefLang: "en",
+      href: "https://fusionteck.online/en",
+    });
+    expect(arabicHead.links).toContainEqual({
+      rel: "alternate",
       hrefLang: "ar",
-      href: "https://fusionteck.online/ar",
+      href: "https://fusionteck.online/",
     });
     expect(arabicHead.meta).toContainEqual({
       name: "description",
