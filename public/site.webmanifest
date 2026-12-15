@@ -1,0 +1,12 @@
+{
+  "name": "Fusion X.tech",
+  "short_name": "Fusion X",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#00030a",
+  "background_color": "#00030a",
+  "display": "browser",
+  "lang": "ar"
+}

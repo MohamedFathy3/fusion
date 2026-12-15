@@ -9,16 +9,17 @@ import { translate } from "./types";
 type Props = {
   language: Language;
   darkMode: boolean;
-  activeSection: SectionId | "about" | "contact" | "erp";
+  activeSection: SectionId | "about" | "contact" | "erp" | "order";
   onNavigate: (id: SectionId) => void;
   onToggleTheme: () => void;
   onLanguageChange: () => void;
 };
 
-const navigation: { id: SectionId | "about" | "erp"; key: string }[] = [
+const navigation: { id: SectionId | "about" | "erp" | "order"; key: string }[] = [
   { id: "home", key: "navHome" },
   { id: "about", key: "navAbout" },
   { id: "erp", key: "Fusion X ERP" },
+  { id: "order", key: "navOrder" },
   { id: "contact", key: "navContact" },
   { id: "services", key: "navServices" },
   { id: "portfolio", key: "navProjects" },
@@ -37,6 +38,7 @@ export function ShowcaseHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const ar = language === "ar";
   const homePath = ar ? "/ar" : "/";
+  const orderPath = ar ? "/ar/order" : "/order";
   const t = (english: string, arabic: string) => translate(language, english, arabic);
 
   const navigate = (id: SectionId) => {
@@ -75,28 +77,33 @@ export function ShowcaseHeader({
                   {getPageCopy(config, "common", item.key, language)}
                 </a>
               ) : item.id === "about" ||
-              item.id === "erp" ||
-              item.id === "contact" ||
-              item.id === "services" ||
-              item.id === "portfolio" ? (
+                item.id === "erp" ||
+                item.id === "order" ||
+                item.id === "contact" ||
+                item.id === "services" ||
+                item.id === "portfolio" ? (
                 <Link
                   to={
                     item.id === "about"
                       ? "/about"
-                      : item.id === "erp"
-                        ? "/erp"
-                        : item.id === "contact"
-                          ? "/contact"
-                          : item.id === "services"
-                            ? "/services"
-                            : "/projects"
+                      : item.id === "order"
+                        ? orderPath
+                        : item.id === "erp"
+                          ? "/erp"
+                          : item.id === "contact"
+                            ? "/contact"
+                            : item.id === "services"
+                              ? "/services"
+                              : "/projects"
                   }
                   key={item.id}
-                  className={`nav-item px-0 ${activeSection === item.id ? "active" : ""}`}
+                  className={`nav-item px-0 ${activeSection === item.id ? "active" : ""} ${item.id === "order" ? "nav-item-order" : ""}`}
                 >
                   {item.id === "erp"
                     ? t("Fusion X ERP", "Fusion X ERP")
-                    : getPageCopy(config, "common", item.key, language)}
+                    : item.id === "order"
+                      ? t("Get a Quote", "اطلب خدمتك")
+                      : getPageCopy(config, "common", item.key, language)}
                 </Link>
               ) : (
                 <Button
@@ -160,21 +167,24 @@ export function ShowcaseHeader({
                 {getPageCopy(config, "common", item.key, language)}
               </a>
             ) : item.id === "about" ||
-            item.id === "erp" ||
-            item.id === "contact" ||
-            item.id === "services" ||
-            item.id === "portfolio" ? (
+              item.id === "erp" ||
+              item.id === "order" ||
+              item.id === "contact" ||
+              item.id === "services" ||
+              item.id === "portfolio" ? (
               <Link
                 to={
                   item.id === "about"
                     ? "/about"
-                    : item.id === "erp"
-                      ? "/erp"
-                      : item.id === "contact"
-                        ? "/contact"
-                        : item.id === "services"
-                          ? "/services"
-                          : "/projects"
+                    : item.id === "order"
+                      ? orderPath
+                      : item.id === "erp"
+                        ? "/erp"
+                        : item.id === "contact"
+                          ? "/contact"
+                          : item.id === "services"
+                            ? "/services"
+                            : "/projects"
                 }
                 key={item.id}
                 className="mobile-nav-link"
@@ -182,7 +192,9 @@ export function ShowcaseHeader({
               >
                 {item.id === "erp"
                   ? t("Fusion X ERP", "Fusion X ERP")
-                  : getPageCopy(config, "common", item.key, language)}
+                  : item.id === "order"
+                    ? t("Get a Quote", "اطلب خدمتك")
+                    : getPageCopy(config, "common", item.key, language)}
               </Link>
             ) : (
               <Button key={item.id} variant="ghost" onClick={() => navigate(item.id as SectionId)}>

@@ -15,9 +15,11 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ArRouteImport } from './routes/ar'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ErpRouteImport } from './routes/erp'
+import { Route as OrderRouteImport } from './routes/order'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as AboutIndexRouteImport } from './routes/about.index'
+import { Route as ArOrderRouteImport } from './routes/ar_.order'
 import { Route as ContactIndexRouteImport } from './routes/contact.index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
@@ -54,6 +56,11 @@ const ErpRoute = ErpRouteImport.update({
   path: '/erp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrderRoute = OrderRouteImport.update({
+  id: '/order',
+  path: '/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -68,6 +75,11 @@ const AboutIndexRoute = AboutIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AboutRoute,
+} as any)
+const ArOrderRoute = ArOrderRouteImport.update({
+  id: '/ar_/order',
+  path: '/ar/order',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ContactIndexRoute = ContactIndexRouteImport.update({
   id: '/',
@@ -102,8 +114,10 @@ export interface FileRoutesByFullPath {
   '/ar': typeof ArRoute
   '/contact': typeof ContactRouteWithChildren
   '/erp': typeof ErpRoute
+  '/order': typeof OrderRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
+  '/ar/order': typeof ArOrderRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/about/': typeof AboutIndexRoute
@@ -116,6 +130,8 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/ar': typeof ArRoute
   '/erp': typeof ErpRoute
+  '/order': typeof OrderRoute
+  '/ar/order': typeof ArOrderRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/about': typeof AboutIndexRoute
@@ -131,8 +147,10 @@ export interface FileRoutesById {
   '/ar': typeof ArRoute
   '/contact': typeof ContactRouteWithChildren
   '/erp': typeof ErpRoute
+  '/order': typeof OrderRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
+  '/ar_/order': typeof ArOrderRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/about/': typeof AboutIndexRoute
@@ -149,8 +167,10 @@ export interface FileRouteTypes {
     | '/ar'
     | '/contact'
     | '/erp'
+    | '/order'
     | '/projects'
     | '/services'
+    | '/ar/order'
     | '/projects/$slug'
     | '/services/$slug'
     | '/about/'
@@ -163,6 +183,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ar'
     | '/erp'
+    | '/order'
+    | '/ar/order'
     | '/projects/$slug'
     | '/services/$slug'
     | '/about'
@@ -177,8 +199,10 @@ export interface FileRouteTypes {
     | '/ar'
     | '/contact'
     | '/erp'
+    | '/order'
     | '/projects'
     | '/services'
+    | '/ar_/order'
     | '/projects/$slug'
     | '/services/$slug'
     | '/about/'
@@ -194,8 +218,10 @@ export interface RootRouteChildren {
   ArRoute: typeof ArRoute
   ContactRoute: typeof ContactRouteWithChildren
   ErpRoute: typeof ErpRoute
+  OrderRoute: typeof OrderRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ServicesRoute: typeof ServicesRouteWithChildren
+  ArOrderRoute: typeof ArOrderRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -242,6 +268,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ErpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/order': {
+      id: '/order'
+      path: '/order'
+      fullPath: '/order'
+      preLoaderRoute: typeof OrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -262,6 +295,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/about/'
       preLoaderRoute: typeof AboutIndexRouteImport
       parentRoute: typeof AboutRoute
+    }
+    '/ar_/order': {
+      id: '/ar_/order'
+      path: '/ar/order'
+      fullPath: '/ar/order'
+      preLoaderRoute: typeof ArOrderRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/contact/': {
       id: '/contact/'
@@ -357,8 +397,10 @@ const rootRouteChildren: RootRouteChildren = {
   ArRoute: ArRoute,
   ContactRoute: ContactRouteWithChildren,
   ErpRoute: ErpRoute,
+  OrderRoute: OrderRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ServicesRoute: ServicesRouteWithChildren,
+  ArOrderRoute: ArOrderRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
